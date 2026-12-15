@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Finder</title>
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.11.1/core.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="module"
+        src="https://pyscript.net/releases/2024.11.1/core.js">
+    </script>
+
+</head>
+<body>
+
+    <nav class="navbar">
+
+    <div class="nav-links">
+        <a href="product_builder.html">Product Builder</a>
+        <a class="active" href="product_finder.html">Product Finder</a>
+        <a href="#" py-click="logout">Logout</a>
+    </div>
+    <img src="image 1.png" alt="Logo" class="logo">
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Product Finder</h1>
+            <p>Check the ingredients and composition of added products</p>
+        </header>
+        <div class="panel search-panel">
+            <div class="searchbx">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="prd_srch"
+                    placeholder="Input Product Name or SKU (e.g. PRD-001, Spanish Latte, etc.)"
+                    py-input="srch_prd">
+            </div>
+
+        </div>
+
+        <p id="srch_status" class="status"></p>
+        <div id="finder_rs"></div>
+    </div>
+    
+    
+
+
+    <div class="footer">
+        <p>© 2024 ZUS Coffee. All rights reserved.</p>
+        <h1>ZUS COFFEE</h1>
+    </div>
+
+    <script type="py" src="./main.py"></script>
+    
+</body>
+</html>

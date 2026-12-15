@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Builder</title>
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.11.1/core.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="module"
+        src="https://pyscript.net/releases/2024.11.1/core.js">
+    </script>
+
+</head>
+<body>
+
+    <nav class="navbar">
+
+    <div class="nav-links">
+        <a class="active" href="product_builder.html">Product Builder</a>
+        <a href="product_finder.html">Product Finder</a>
+        <a href="#" py-click="logout">Logout</a>
+    </div>
+    <img src="image 1.png" alt="Logo" class="logo">
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Product Builder</h1>
+            <p>Manage and update your product information</p>
+        </header>
+        <div class="panel">
+            <h2>Product Info.</h2>
+            <div class="input-group">
+                <label for="prd_nm">Product Name</label>
+                <input type="text" id="prd_nm" placeholder="Enter Product Name">
+            </div>
+            <div class="input-group">
+                <label for="prd_sku">Product SKU</label>
+                <input type="text" id="prd_sku" placeholder="Enter Product SKU" readonly>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Ingredient Selection</h2>
+            <div class="ingredient_input">
+                <div class="input-group">
+                    <label for="ing_slt">Ingredients</label>
+                    <select id="ing_slt">
+                        <option value="coffee beans">Coffee Beans</option>
+                        <option value="dairy milk">Dairy Milk</option>
+                        <option value="almond milk">Almond Milk</option>
+                        <option value="sub breve">Sub breve</option>
+                        <option value="matcha">Matcha</option>
+                        <option value="chocolate chips">Chocolate Chip</option>
+                        <option value="vanilla syrup">Vanilla Syrup</option>
+                        <option value="hazelnut syrup">Hazelnut Syrup</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="ing_qty">Quantity</label>
+                    <input type="number" id="ing_qty" step="any" min="0.01"placeholder="Enter Quantity">
+                </div>
+                <button id="add_ing_btn" type="button" py-click="add_ing">Add Ingredient</button>
+            </div>
+        
+
+            <p id="ing_status" class="status"></p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ingredient</th>
+                            <th>Quantity</th>
+                            <th>Unit Cost</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ing_table_body" py-click="handle_remove_ing">
+                        <tr>
+                            <td colspan="5">No ingredients added yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="total_sect">
+                <strong>Total Ingredient Cost</strong>
+                <strong id="total_cost">P0.0</strong>
+            </div>
+        </div>
+        <div class="panel">
+            <h2>Product Pricing</h2>
+            <div class="input-group">
+                <label for="profit_input">Profit Markup</label>
+                <input type="number" id="profit_input" min="0" step="any" value="20" py-input="update_price">
+            </div>
+            <div class="price_rs">
+                <div class="rs_row">
+                    <span>Total Ingredient Cost</span>
+                    <strong id="pricing_cost">P0.0</strong>
+                </div>
+                <div class="rs_row">
+                    <span>Expected Profit</span>
+                    <strong id="expected_profit">P0.0</strong>
+                </div>
+                <div class="rs_row final_price">
+                    <span>Final Selling Price</span>
+                    <strong id="selling_price">P0.0</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Add Product</h2>
+            <p id="prd_msg" class="status"></p>
+            <button type="button" class="primary-button" py-click="add_prd">Add Product</button>
+        </div>
+    </div>
+
+    
+    
+
+    
+
+    <div class="footer">
+        <p>© 2024 ZUS Coffee. All rights reserved.</p>
+        <h1>ZUS COFFEE</h1>
+    </div>
+
+    <script type="py" src="./main.py"></script>
+    
+</body>
+</html>
